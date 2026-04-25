@@ -1,0 +1,255 @@
+/* ========== GLOBAL RESET & BASE ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+  background: linear-gradient(145deg, #f0f4fa 0%, #d9e2ef 100%);
+  min-height: 100vh;
+  padding: 2rem 1.5rem;
+  color: #1e2a3e;
+}
+
+/* modern container for all pages */
+.container, .login-box, .dashboard-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(2px);
+  border-radius: 2rem;
+  padding: 2rem 2rem 2.5rem 2rem;
+  box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255,255,255,0.6);
+  transition: all 0.2s ease;
+}
+
+/* ========== TYPOGRAPHY ========== */
+h1, h2, h3 {
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #1f3b4c, #2c5a6e);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  display: inline-block;
+}
+
+h2 {
+  font-size: 1.9rem;
+  border-left: 5px solid #2c7da0;
+  padding-left: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+h3 {
+  font-size: 1.4rem;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  color: #2c3e50;
+  background: none;
+  -webkit-background-clip: unset;
+  background-clip: unset;
+  color: #1e4663;
+}
+
+/* ========== FORM ELEMENTS (sparkling) ========== */
+input, select, textarea, input[type="file"] {
+  width: 100%;
+  padding: 0.85rem 1.2rem;
+  margin: 0.5rem 0 1rem 0;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 1.5rem;
+  font-size: 0.95rem;
+  background: #ffffff;
+  transition: all 0.25s;
+  font-family: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #2c7da0;
+  box-shadow: 0 0 0 4px rgba(44,125,160,0.15);
+  transform: scale(1.01);
+}
+
+label, .form-label {
+  font-weight: 600;
+  margin-top: 0.5rem;
+  display: block;
+  color: #1e4663;
+}
+
+button, .btn, input[type="submit"] {
+  background: #1f3b4c;
+  border: none;
+  padding: 0.8rem 1.8rem;
+  border-radius: 2.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  margin-top: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+button:hover, .btn:hover {
+  background: #2c5a72;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+/* file input custom look */
+input[type="file"] {
+  padding: 0.6rem;
+  background-color: #f8fafc;
+  border-style: dashed;
+}
+
+/* ========== LISTS & CARDS (assignments, submissions, grades) ========== */
+ul {
+  list-style: none;
+  margin: 1rem 0 2rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+li {
+  background: white;
+  border-radius: 1.5rem;
+  padding: 1.2rem 1.5rem;
+  box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+  border-left: 6px solid #2c7da0;
+  transition: all 0.2s;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+li:hover {
+  transform: translateX(5px);
+  box-shadow: 0 12px 22px rgba(0,0,0,0.08);
+}
+
+/* special styling for grades & submission items */
+#grades li, #submissions li {
+  background: #fef9e6;
+  border-left-color: #e6a017;
+}
+
+/* assignment items (student view) */
+#assignments li {
+  background: #eef4ff;
+  border-left-color: #3b82f6;
+}
+
+/* ========== LOGIN PAGE (special card) ========== */
+.login-box {
+  max-width: 480px;
+  margin: 2rem auto;
+  text-align: center;
+  background: white;
+  border-radius: 2rem;
+  box-shadow: 0 25px 45px -12px rgba(0,0,0,0.3);
+}
+
+.login-box input {
+  text-align: left;
+}
+
+.login-box button {
+  width: 100%;
+  background: #2c7da0;
+  font-size: 1.1rem;
+  margin-top: 1rem;
+}
+
+/* ========== TEACHER / STUDENT DASHBOARD LAYOUT ========== */
+.container, .dashboard-container {
+  background: rgba(255,255,255,0.96);
+}
+
+/* inline elements for teacher submission grading (if any) */
+.inline-grade {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 0.8rem;
+}
+
+.inline-grade input {
+  width: auto;
+  margin: 0;
+  padding: 0.5rem 0.8rem;
+}
+
+/* submit area inside student dashboard */
+.submit-area {
+  background: #f1f5f9;
+  border-radius: 1.5rem;
+  padding: 1.3rem;
+  margin: 1.5rem 0;
+}
+
+/* links (logout) */
+a {
+  display: inline-block;
+  margin-top: 1.5rem;
+  color: #1f3b4c;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.5rem 1.2rem;
+  border-radius: 2rem;
+  background: #eef2f6;
+  transition: 0.2s;
+}
+
+a:hover {
+  background: #d4e2f0;
+  color: #0a2f42;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 750px) {
+  body {
+    padding: 1rem;
+  }
+  .container, .login-box, .dashboard-container {
+    padding: 1.25rem;
+  }
+  li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+  button {
+    width: 100%;
+  }
+  h2 {
+    font-size: 1.5rem;
+  }
+}
+
+/* ========== BEAUTIFUL TOUCHES ========== */
+hr {
+  margin: 1.5rem 0;
+  border: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #cbd5e1, transparent);
+}
+
+::selection {
+  background: #2c7da0;
+  color: white;
+}

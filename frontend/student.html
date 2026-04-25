@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body onload="loadAssignments(); loadGrades();">
+<div class="container">
+  <h2>🎓 Student Dashboard</h2>
+
+  <h3>📋 Assignments</h3>
+  <ul id="assignments"></ul>
+
+  <div class="submit-area">
+    <h3>📤 Submit Assignment</h3>
+    <input id="assignment_id" placeholder="Assignment ID">
+    <input type="file" id="file">
+    <button onclick="submitAssignment()">Submit</button>
+  </div>
+
+  <h3>⭐ Your Grades</h3>
+  <ul id="grades"></ul>
+
+  <br>
+  <a href="login.html">🚪 Logout</a>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
